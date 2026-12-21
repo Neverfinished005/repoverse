@@ -171,7 +171,8 @@ class SearchEngine {
     // Synonym expansions score lower than what the user actually typed
     const expandedTerms = [];
     rawTerms.forEach(t => {
-      if (this.synonyms[t]) {
+      // Own keys only: "constructor" would otherwise find Object's built-in and crash
+      if (Object.prototype.hasOwnProperty.call(this.synonyms, t)) {
         this.synonyms[t].split(' ').forEach(s => {
           if (!rawTerms.includes(s) && !expandedTerms.includes(s)) expandedTerms.push(s);
         });
